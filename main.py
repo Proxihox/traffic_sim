@@ -8,27 +8,36 @@ from traffic_sim.visualization import Visualization
 
 
 def build_demo(sim: Simulation) -> dict[str, tuple[float, float]]:
-    for name in ["A", "B", "C", "D"]:
+    for name in ["A", "B", "C", "D", "E", "F"]:
         sim.add_junction(name, throughput=2)
 
-    sim.add_sink("B")
     sim.add_sink("D")
+    sim.add_sink("F")
 
     sim.add_road("A", "B", capacity=4, travel_time=3)
-    sim.add_road("B", "C", capacity=3, travel_time=4)
-    sim.add_road("C", "D", capacity=4, travel_time=3)
-    sim.add_road("A", "C", capacity=2, travel_time=5)
+    sim.add_road("B", "C", capacity=3, travel_time=3)
+    sim.add_road("C", "D", capacity=4, travel_time=2)
+    sim.add_road("A", "C", capacity=2, travel_time=4)
     sim.add_road("B", "D", capacity=2, travel_time=4)
-    sim.add_road("C", "B", capacity=2, travel_time=4)
+    sim.add_road("C", "B", capacity=2, travel_time=3)
+    sim.add_road("C", "E", capacity=3, travel_time=3)
+    sim.add_road("E", "F", capacity=3, travel_time=2)
+    sim.add_road("B", "E", capacity=2, travel_time=4)
+    sim.add_road("E", "C", capacity=2, travel_time=3)
+    sim.add_road("A", "E", capacity=2, travel_time=5)
 
-    sim.add_source("S1", junction="A", destination="D", rate=0.6, mode="poisson", seed=1)
-    sim.add_source("S2", junction="C", destination="B", rate=0.4, mode="poisson", seed=2)
+    sim.add_source("S1", junction="A", destination="D", rate=0.7, mode="poisson", seed=1)
+    sim.add_source("S2", junction="B", destination="F", rate=0.5, mode="poisson", seed=2)
+    sim.add_source("S3", junction="C", destination="D", rate=0.4, mode="poisson", seed=3)
+    sim.add_source("S4", junction="E", destination="F", rate=0.3, mode="poisson", seed=4)
 
     return {
         "A": (0.0, 0.0),
-        "B": (1.2, 0.8),
-        "C": (2.4, 0.0),
-        "D": (3.6, 0.8),
+        "B": (1.0, 1.0),
+        "C": (2.2, 0.0),
+        "D": (3.4, 1.0),
+        "E": (2.2, 1.8),
+        "F": (4.4, 1.8),
     }
 
 
