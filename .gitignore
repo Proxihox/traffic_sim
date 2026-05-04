@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+traffic_stats.json
+traffic_simulation.gif
